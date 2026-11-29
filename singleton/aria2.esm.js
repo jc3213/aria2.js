@@ -93,7 +93,7 @@ function connect() {
 }
 
 function disconnect() {
-    if (!socket) {
+    if (socket === null) {
         return;
     }
 
@@ -157,7 +157,7 @@ export const aria2 = {
     },
 
     get ready() {
-        if (!socket) {
+        if (socket === null) {
             return false;
         }
 

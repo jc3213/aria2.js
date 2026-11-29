@@ -16,7 +16,7 @@ class Aria2 {
     #call;
 
     constructor(url, secret) {
-        if (!url) {
+        if (url === undefined) {
             this.url = 'http://localhost:6800/jsonrpc';
             this.secret = '';
         } else {
@@ -85,7 +85,7 @@ class Aria2 {
     get ready() {
         let socket = this.#socket;
 
-        if (!socket) {
+        if (socket === null) {
             return false;
         }
 
@@ -224,7 +224,7 @@ class Aria2 {
     #close() {
         let socket = this.#socket;
 
-        if (!socket) {
+        if (socket === null) {
             return;
         }
 
